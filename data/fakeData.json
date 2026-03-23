@@ -1,0 +1,178 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "email": "admin@example.com",
+      "phone": "84357345873",
+      "password": "123456",
+      "avatar": "/public/avatars/avatar1.jpg"
+    },
+    {
+      "id": 2,
+      "name": "User1",
+      "email": "user1@example.com",
+      "password": "123456",
+      "avatar": "/public/avatars/avatar2.jpg"
+    },
+    {
+      "id": 3,
+      "name": "User2",
+      "email": "user2@example.com",
+      "password": "123456",
+      "avatar": "/public/avatars/avatar3.jpg"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Immobilier",
+      "image": "/public/cat/WhatsApp Image 2026-03-06 at 12.57.01.jpeg"
+    },
+    { "id": 2, "name": "Voitures", "image": "/public/cat/voiture.png" },
+    { "id": 3, "name": "Motos & vélos", "image": "/public/cat/image3.png" },
+    { "id": 4, "name": "Terrains de sport", "image": "/public/cat/image4.png" },
+    { "id": 5, "name": "Vétements", "image": "🛋️" },
+    { "id": 6, "name": "Équipement", "image": "/public/cat/image6.png" }
+  ],
+
+  "entreprises": [
+    { "id": 1, "name": "Location Services", "type": "Location", "icon": "📦" },
+    { "id": 2, "name": "Vente Immobilier", "type": "Vente", "icon": "💰" },
+    { "id": 3, "name": "Maintenance", "type": "Services", "icon": "🛠️" }
+  ],
+  "annonces": [
+    {
+      "id": 1,
+      "title": "Appartement Moderne à Rabat",
+      "categoryId": 1,
+      "price": "5000 DH/jour",
+      "image": "images/image1.jpg",
+      "entrepriseId": 1,
+      "userId": 2,
+      "Location": "Rabat",
+      "type": "propose",
+      "createdAt": "2026-03-21T08:30:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Maison Spacieuse Casablanca",
+      "categoryId": 2,
+      "price": "12000 DH",
+      "image": "images/image2.jpg",
+      "entrepriseId": 2,
+      "userId": 1,
+      "Location": "Casablanca",
+      "type": "propose",
+      "createdAt": "2026-03-20T14:00:00Z"
+    },
+    {
+      "id": 3,
+      "title": "Villa Luxe Marrakech",
+      "categoryId": 3,
+      "price": "25000 DH",
+      "image": "images/image3.jpg",
+      "entrepriseId": 2,
+      "userId": 3,
+      "Location": "Marrakech",
+      "type": "recherche",
+      "createdAt": "2026-03-19T10:15:00Z"
+    },
+    {
+      "id": 4,
+      "title": "Studio Cosy Agadir",
+      "categoryId": 4,
+      "price": "3500 DH",
+      "image": "images/image4.jpg",
+      "entrepriseId": 3,
+      "userId": 2,
+      "Location": "Agadir",
+      "type": "propose",
+      "createdAt": "2026-03-21T07:45:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "title": "Réservation confirmée",
+      "message": "Votre réservation a été effectuée avec succès",
+      "time": "2026-03-20",
+      "read": false,
+      "userImage": "/public/avatars/avatar1.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Nouveau message",
+      "message": "Vous avez reçu un nouveau message",
+      "time": "2026-03-21",
+      "read": true,
+      "userImage": "/public/avatars/avatar3.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Nouveau message",
+      "message": "Vous avez reçu un nouveau message",
+      "time": "2026-03-21",
+      "read": true,
+      "userImage": "/public/avatars/avatar3.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Nouveau message",
+      "message": "Vous avez reçu un nouveau message",
+      "time": "2026-03-21",
+      "read": true,
+      "userImage": "/public/avatars/avatar3.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Nouveau message",
+      "message": "Vous avez reçu un nouveau message",
+      "time": "2026-03-21",
+      "read": true,
+      "userImage": "/public/avatars/avatar3.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Nouveau message",
+      "message": "Vous avez reçu un nouveau message",
+      "time": "2026-03-21",
+      "read": true,
+      "userImage": "/public/avatars/avatar3.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Nouveau message",
+      "message": "Vous avez reçu un nouveau message",
+      "time": "2026-03-21",
+      "read": true,
+      "userImage": "/public/avatars/avatar3.jpg"
+    }
+  ],
+  "TESTIMONIALS": [
+    {
+      "id": 1,
+      "text": "Une équipe très professionnelle et toujours disponible pour aider.",
+      "name": "Imane Mansour",
+      "role": "Voyageur d'affaires",
+      "avatar": "/public/avatars/avatar1.jpg",
+      "rating": 5
+    },
+    {
+      " id": 2,
+      "text": "Service client excellent, ils ont répondu à toutes mes questions et m'ont aidé à trouver la bonne voiture.",
+      "name": "Hiba Mahboub",
+      "role": "Voyageur d'affaires",
+      "avatar": "https://randomuser.me/api/portraits/women/68.jpg",
+      "rating": 5
+    },
+    {
+      "id": 3,
+      "text": "Support client impeccable, je recommande vivement.",
+      "name": "Amine Rezeki",
+      "role": "Quelqu'un veut jouer !",
+      "avatar": "https://randomuser.me/api/portraits/men/32.jpg",
+      "rating": 5
+    }
+  ]
+}
