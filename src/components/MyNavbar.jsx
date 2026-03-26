@@ -376,12 +376,16 @@ export default function MyNavbar() {
         {/* Right Actions */}
         <div className="flex items-center gap-1.5 ">
           {/* Chat Icon */}
+          <Link to="/chat">
+          
+
           <div className="hidden lg:block">
+
             <button className="relative p-2 rounded-xl border border-gray-200 text-blue-600 hover:bg-blue-50 transition">
               <MessageCircle size={18} />
             </button>
           </div>
-
+   </Link>
           {/* Notifications */}
           <div className="hidden lg:block">
             <NotifPanel notifications={notifications} unread={unread} />

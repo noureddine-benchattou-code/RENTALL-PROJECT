@@ -32,6 +32,11 @@ const initialState = {
   ],
   notifications: fakeData.notifications || [],
   TESTIMONIALS: fakeData.TESTIMONIALS || [],
+  
+  // ✅ MESSENGER STATE ADDED HERE
+  messages: fakeData.messages || [], 
+  activeChatUser: null,
+  user: null, // Adding this since login/logout uses it!
 };
 
 const appSlice = createSlice({
@@ -57,6 +62,7 @@ const appSlice = createSlice({
       state.user = null;
     },
 
+    // ✅ NOTIFICATIONS
     addNotification: (state, action) => {
       state.notifications.unshift(action.payload);
     },
@@ -77,6 +83,30 @@ const appSlice = createSlice({
         n.read = true;
       });
     },
+
+    // ✅ MESSENGER REDUCERS
+    sendMessage: (state, action) => {
+      const newMessage = {
+        id: state.messages.length > 0 ? Math.max(...state.messages.map(m => m.id)) + 1 : 1,
+        senderId: action.payload.senderId,
+        receiverId: action.payload.receiverId,
+        text: action.payload.text,
+        timestamp: new Date().toISOString(),
+        read: false,
+      };
+      state.messages.push(newMessage);
+    },
+
+    markMessageAsRead: (state, action) => {
+      const message = state.messages.find(m => m.id === action.payload);
+      if (message) {
+        message.read = true;
+      }
+    },
+
+    setActiveChatUser: (state, action) => {
+      state.activeChatUser = action.payload;
+    }
   },
 });
 
@@ -89,5 +119,9 @@ export const {
   markAsRead,
   deleteNotification,
   markAllAsRead,
+  sendMessage,          // Exported messenger action
+  markMessageAsRead,    // Exported messenger action
+  setActiveChatUser     // Exported messenger action
 } = appSlice.actions;
+
 export default appSlice.reducer;
