@@ -6,6 +6,8 @@ import AjouterAnnonce from "./pages/AjouterAnnonce";
 import Notifications from "./pages/Notifications";
 import Profile from "./pages/Profile";
 import Chat from './pages/Chat';
+import Login from './pages/Login'
+import Register from './pages/Register'
 
 function App() {
   return (
@@ -16,6 +18,8 @@ function App() {
       <Route path="/notifications" element={<Notifications />} />
       <Route path="/profile" element={<Profile />} />
     <Route path="/chat" element={<Chat />} />
+     <Route path="/login" element={<Login/>} />
+     <Route path="/register" element={<Register/>} />
     </Routes>
   );
 }
