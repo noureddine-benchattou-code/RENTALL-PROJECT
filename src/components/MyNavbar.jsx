@@ -320,6 +320,7 @@ function UserMenu({ user }) {
 export default function MyNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileDropdowns, setMobileDropdowns] = useState({});
+  
   const location = useLocation();
   const navRef = useRef(null);
 
@@ -327,6 +328,21 @@ export default function MyNavbar() {
   const notifications = useSelector((state) => state.app.notifications) || [];
   const user = useSelector((state) => state.app.user) || null;
   const unread = notifications.filter((n) => !n.read).length;
+  const categories = useSelector((state) => state.app.categories) || [];
+
+  const dynamicNavItems = navItems.map(item => {
+    if (item.name === "Categories") {
+      return {
+        ...item,
+        subMenu: categories.map(cat => ({
+          name: cat.name,
+          path: `/category/${cat.id}`,
+          icon: cat.icon
+        }))
+      }
+    }
+    return item
+  });
 
   useEffect(() => {
     setMenuOpen(false);
@@ -368,7 +384,7 @@ export default function MyNavbar() {
 
         {/* Desktop Links */}
         <div className="hidden lg:flex items-center gap-1">
-          {navItems.map((item) => (
+          {dynamicNavItems.map((item) => (
             <NavItem key={item.name} item={item} location={location} />
           ))}
         </div>
@@ -440,7 +456,7 @@ export default function MyNavbar() {
                   <span>Chat</span>
                 </button>
 
-                {navItems.map((item) => (
+                {dynamicNavItems.map((item) => (
                   <div key={item.name}>
                     {item.subMenu ? (
                       <>

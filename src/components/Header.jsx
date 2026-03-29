@@ -177,7 +177,7 @@ export default function Header() {
           {categories.map((cat) => (
             <Link
               key={cat.id}
-              to={`/annonce/${cat.id}`} // هنا نربط كل category مع صفحة annonce ديالو
+              to={`/category/${cat.id}`} // هنا نربط كل category مع صفحة annonce ديالو
               className="flex flex-col items-center w-20 flex-shrink-0 cursor-pointer group snap-start"
             >
               {/* Card */}

@@ -15,7 +15,8 @@ const initialState = {
       subMenu: fakeData.categories.map((cat) => ({
         name: cat.name,
         icon: cat.icon,
-        path: `/categories/${cat.id}`,
+        // path: `/categories/${cat.id}`,
+        path: `/category/${cat.id}`, 
       })),
     },
     { name: "Annonces", path: "/annonces" },
@@ -25,7 +26,9 @@ const initialState = {
       subMenu: fakeData.entreprises.map((ent) => ({
         name: ent.name,
         icon: ent.icon,
-        path: `/entreprises/${ent.id}`,
+        // path: `/entreprises/${ent.id}`,
+        // path: `/entreprise/${ent.id}`,
+        path: `/entreprises/type/${ent.type}`,
       })),
     },
     { name: "Contact", path: "/contact" },
@@ -41,6 +44,7 @@ const appSlice = createSlice({
     addAnnonce: (state, action) => {
       state.annonces.push(action.payload);
     },
+    
 
     addUser: (state, action) => {
       state.users.push(action.payload);
@@ -60,6 +64,9 @@ const appSlice = createSlice({
     addNotification: (state, action) => {
       state.notifications.unshift(action.payload);
     },
+    deleteUser: (state, action) => {
+  state.users = state.users.filter((u) => u.id !== action.payload);
+},
 
     markAsRead: (state, action) => {
       const notif = state.notifications.find((n) => n.id === action.payload);
@@ -83,6 +90,7 @@ const appSlice = createSlice({
 export const {
   addAnnonce,
   addUser,
+  deleteUser,
   login,
   logout,
   addNotification,
