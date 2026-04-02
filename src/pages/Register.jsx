@@ -89,160 +89,150 @@ export default function Register() {
         style={{ background: "linear-gradient(135deg, #eef2ff, #f8fafc)" }}
       ></div>
 
-      <div className="relative z-10 bg-white rounded-2xl shadow-xl flex w-full max-w-6xl min-h-[600px] overflow-hidden">
-        {/* Left side */}
-        <div className="hidden md:flex w-1/2 bg-gray-50 items-center justify-center">
-          <img src="/rento.png" alt="RentAll" className="w-40" />
+      <div className="relative z-10 bg-white rounded-2xl shadow-xl flex w-full max-w-3xl min-h-[650px] overflow-hidden flex-col items-center p-8">
+        {/* Logo centré */}
+        <div className="mb-6">
+          <img src="/rento.png" alt="RentAll" className="w-32 mx-auto" />
         </div>
 
-        {/* Form */}
-        <div className="w-full md:w-1/2 p-8 md:p-12">
-          <h2 className="text-2xl font-semibold mb-6">Créer un compte</h2>
+        {/* TABS */}
+        <div className="flex border rounded-lg overflow-hidden mb-6 w-full max-w-md">
+          <button
+            onClick={() => setAccountType("user")}
+            className={`w-1/2 py-2 ${
+              accountType === "user"
+                ? "bg-blue-100 text-blue-600 font-medium"
+                : "bg-gray-50"
+            }`}
+          >
+            Utilisateur
+          </button>
+          <button
+            onClick={() => setAccountType("entreprise")}
+            className={`w-1/2 py-2 ${
+              accountType === "entreprise"
+                ? "bg-blue-100 text-blue-600 font-medium"
+                : "bg-gray-50"
+            }`}
+          >
+            Entreprise
+          </button>
+        </div>
 
-          <div className="flex gap-4 mb-6">
-            <button
-              onClick={() => setAccountType("user")}
-              className={`w-1/2 py-2 rounded-md ${
-                accountType === "user"
-                  ? "bg-blue-100 text-blue-600 font-medium"
-                  : "bg-gray-50"
-              }`}
-            >
-              Utilisateur
-            </button>
-            <button
-              onClick={() => setAccountType("entreprise")}
-              className={`w-1/2 py-2 rounded-md ${
-                accountType === "entreprise"
-                  ? "bg-blue-100 text-blue-600 font-medium"
-                  : "bg-gray-50"
-              }`}
-            >
-              Entreprise
-            </button>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* User fields */}
-            {accountType === "user" && (
-              <>
-                <div className="flex gap-4">
-                  <div className="w-1/2">
-                    <input
-                      name="nom"
-                      placeholder="Entrez votre nom"
-                      onChange={handleChange}
-                      className={inputClass("nom")}
-                    />
-                    {errors.nom && <p className="text-red-500 text-sm">{errors.nom}</p>}
-                  </div>
-                  <div className="w-1/2">
-                    <input
-                      name="prenom"
-                      placeholder="Entrez votre prénom"
-                      onChange={handleChange}
-                      className={inputClass("prenom")}
-                    />
-                    {errors.prenom && <p className="text-red-500 text-sm">{errors.prenom}</p>}
-                  </div>
-                </div>
-              </>
-            )}
-
-            {/* Entreprise fields */}
-            {accountType === "entreprise" && (
-              <>
-                <input
-                  name="company_name"
-                  placeholder="Nom de l'entreprise"
-                  onChange={handleChange}
-                  className={inputClass("company_name")}
-                />
-                {errors.company_name && <p className="text-red-500 text-sm">{errors.company_name}</p>}
-
-                <input
-                  name="nom_commercial"
-                  placeholder="Nom commercial"
-                  onChange={handleChange}
-                  className={inputClass("nom_commercial")}
-                />
-                {errors.nom_commercial && <p className="text-red-500 text-sm">{errors.nom_commercial}</p>}
-
-                <input
-                  name="adresse"
-                  placeholder="Adresse"
-                  onChange={handleChange}
-                  className={inputClass("adresse")}
-                />
-                {errors.adresse && <p className="text-red-500 text-sm">{errors.adresse}</p>}
-              </>
-            )}
-
-            {/* Common fields */}
-            <input
-              name="email"
-              placeholder="Email"
-              onChange={handleChange}
-              className={inputClass("email")}
-            />
-            {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
-
-            <input
-              name="telephone"
-              placeholder="+212 600000000"
-              onChange={handleChange}
-              className={inputClass("telephone")}
-            />
-            {errors.telephone && <p className="text-red-500 text-sm">{errors.telephone}</p>}
-
+        <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-md">
+          {/* User fields */}
+          {accountType === "user" && (
             <div className="flex gap-4">
-              <input
-                type="password"
-                name="password"
-                placeholder="Mot de passe"
-                onChange={handleChange}
-                className={inputClass("password")}
-              />
-              {errors.password && <p className="text-red-500 text-sm">{errors.password}</p>}
+              <div className="w-1/2">
+                <input
+                  name="nom"
+                  placeholder="Entrez votre nom"
+                  onChange={handleChange}
+                  className={inputClass("nom")}
+                />
+                {errors.nom && <p className="text-red-500 text-sm">{errors.nom}</p>}
+              </div>
+              <div className="w-1/2">
+                <input
+                  name="prenom"
+                  placeholder="Entrez votre prénom"
+                  onChange={handleChange}
+                  className={inputClass("prenom")}
+                />
+                {errors.prenom && <p className="text-red-500 text-sm">{errors.prenom}</p>}
+              </div>
             </div>
-
-            <div className="flex gap-4">
-              <input
-                type="password"
-                name="password_confirmation"
-                placeholder="Confirmer le mot de passe"
-                onChange={handleChange}
-                className={inputClass("password_confirmation")}
-              />
-              {errors.password_confirmation && (
-                <p className="text-red-500 text-sm">{errors.password_confirmation}</p>
-              )}
-            </div>
-
-            <label className="border-2 border-dashed p-6 rounded-lg text-center cursor-pointer block">
-              <p className="text-gray-500">{form.cin ? form.cin.name : "Upload photo"}</p>
-              <input type="file" name="cin" onChange={handleChange} className="hidden" />
-            </label>
-
-            <button className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition">
-              S'inscrire
-            </button>
-          </form>
-
-          {registerSuccess && (
-            <p className="text-green-600 mt-2 font-semibold">Inscription réussie !</p>
           )}
 
-          <div className="mt-4 flex justify-center">
-            <GoogleLogin onSuccess={() => {}} onError={() => {}} />
-          </div>
+          {/* Entreprise fields */}
+          {accountType === "entreprise" && (
+            <>
+              <input
+                name="company_name"
+                placeholder="Nom de l'entreprise"
+                onChange={handleChange}
+                className={inputClass("company_name")}
+              />
+              {errors.company_name && <p className="text-red-500 text-sm">{errors.company_name}</p>}
 
-          <div className="mt-4 text-center">
-            <span>Vous avez déjà un compte ? </span>
-            <Link to="/login" className="text-blue-600 font-semibold hover:underline">
-              Se connecter
-            </Link>
-          </div>
+              <input
+                name="nom_commercial"
+                placeholder="Nom commercial"
+                onChange={handleChange}
+                className={inputClass("nom_commercial")}
+              />
+              {errors.nom_commercial && <p className="text-red-500 text-sm">{errors.nom_commercial}</p>}
+
+              <input
+                name="adresse"
+                placeholder="Adresse"
+                onChange={handleChange}
+                className={inputClass("adresse")}
+              />
+              {errors.adresse && <p className="text-red-500 text-sm">{errors.adresse}</p>}
+            </>
+          )}
+
+          {/* Common fields */}
+          <input
+            name="email"
+            placeholder="Email"
+            onChange={handleChange}
+            className={inputClass("email")}
+          />
+          {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+
+          <input
+            name="telephone"
+            placeholder="+212 600000000"
+            onChange={handleChange}
+            className={inputClass("telephone")}
+          />
+          {errors.telephone && <p className="text-red-500 text-sm">{errors.telephone}</p>}
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Mot de passe"
+            onChange={handleChange}
+            className={inputClass("password")}
+          />
+          {errors.password && <p className="text-red-500 text-sm">{errors.password}</p>}
+
+          <input
+            type="password"
+            name="password_confirmation"
+            placeholder="Confirmer le mot de passe"
+            onChange={handleChange}
+            className={inputClass("password_confirmation")}
+          />
+          {errors.password_confirmation && (
+            <p className="text-red-500 text-sm">{errors.password_confirmation}</p>
+          )}
+
+          <label className="border-2 border-dashed p-6 rounded-lg text-center cursor-pointer block">
+            <p className="text-gray-500">{form.cin ? form.cin.name : "Upload photo"}</p>
+            <input type="file" name="cin" onChange={handleChange} className="hidden" />
+          </label>
+
+          <button className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition">
+            S'inscrire
+          </button>
+        </form>
+
+        {registerSuccess && (
+          <p className="text-green-600 mt-2 font-semibold">Inscription réussie !</p>
+        )}
+
+        <div className="mt-4 flex justify-center">
+          <GoogleLogin onSuccess={() => {}} onError={() => {}} />
+        </div>
+
+        <div className="mt-4 text-center">
+          <span>Vous avez déjà un compte ? </span>
+          <Link to="/login" className="text-blue-600 font-semibold hover:underline">
+            Se connecter
+          </Link>
         </div>
       </div>
     </div>
