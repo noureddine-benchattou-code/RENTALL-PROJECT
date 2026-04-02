@@ -1,6 +1,6 @@
 // src/store/appSlice.js
 import { createSlice } from "@reduxjs/toolkit";
-import fakeData from "/data/fakeData.json"; // JSON ديالك في src/data
+import fakeData from "/data/fakeData.json";
 
 const initialState = {
   users: fakeData.users || [],
@@ -15,7 +15,7 @@ const initialState = {
       subMenu: fakeData.categories.map((cat) => ({
         name: cat.name,
         icon: cat.icon,
-        path: `/categories/${cat.id}`,
+        path: `/category/${cat.id}`,
       })),
     },
     { name: "Annonces", path: "/annonces" },
@@ -25,69 +25,80 @@ const initialState = {
       subMenu: fakeData.entreprises.map((ent) => ({
         name: ent.name,
         icon: ent.icon,
-        path: `/entreprises/${ent.id}`,
+        path: `/entreprises/type/${ent.type}`,
       })),
     },
     { name: "Contact", path: "/contact" },
   ],
   notifications: fakeData.notifications || [],
   TESTIMONIALS: fakeData.TESTIMONIALS || [],
-  
-  // ✅ MESSENGER STATE ADDED HERE
-  messages: fakeData.messages || [], 
+  messages: fakeData.messages || [],
   activeChatUser: null,
-  user: null, // Adding this since login/logout uses it!
+  user: null,
+
+  // ✅ FILTERS — كاملين
+  filters: {
+    search: "",
+    city: "",
+    minPrice: "",
+    maxPrice: "",
+  },
+
+  // ✅ MAP
+  activePin: null,
 };
 
 const appSlice = createSlice({
   name: "app",
   initialState,
   reducers: {
+    // ─── ANNONCES ───────────────────────────────────
     addAnnonce: (state, action) => {
       state.annonces.push(action.payload);
     },
 
+    // ─── USERS ──────────────────────────────────────
     addUser: (state, action) => {
       state.users.push(action.payload);
     },
-
-    // ✅ LOGIN
-    login: (state, action) => {
-      // action.payload = id utilisateur
-      state.user = state.users.find((u) => u.id === action.payload);
+    deleteUser: (state, action) => {
+      state.users = state.users.filter((u) => u.id !== action.payload);
     },
 
-    // ✅ LOGOUT
+    // ─── AUTH ───────────────────────────────────────
+    login: (state, action) => {
+      state.user = state.users.find((u) => u.id === action.payload);
+    },
     logout: (state) => {
       state.user = null;
     },
 
-    // ✅ NOTIFICATIONS
+    // ─── NOTIFICATIONS ──────────────────────────────
     addNotification: (state, action) => {
       state.notifications.unshift(action.payload);
     },
-
     markAsRead: (state, action) => {
       const notif = state.notifications.find((n) => n.id === action.payload);
       if (notif) notif.read = true;
     },
-
+    markAllAsRead: (state) => {
+      state.notifications.forEach((n) => {
+        n.read = true;
+      });
+    },
     deleteNotification: (state, action) => {
       state.notifications = state.notifications.filter(
         (n) => n.id !== action.payload,
       );
     },
 
-    markAllAsRead: (state) => {
-      state.notifications.forEach((n) => {
-        n.read = true;
-      });
-    },
-
-    // ✅ MESSENGER REDUCERS
+    // ─── MESSENGER ──────────────────────────────────
     sendMessage: (state, action) => {
       const newMessage = {
-        id: state.messages.length > 0 ? Math.max(...state.messages.map(m => m.id)) + 1 : 1,
+        id:
+          state.messages.length > 0
+            ? Math.max(...state.messages.map((m) => m.id)) + 1
+            : 1,
         senderId: action.payload.senderId,
         receiverId: action.payload.receiverId,
         text: action.payload.text,
@@ -96,32 +107,60 @@ const appSlice = createSlice({
       };
       state.messages.push(newMessage);
     },
-
     markMessageAsRead: (state, action) => {
-      const message = state.messages.find(m => m.id === action.payload);
-      if (message) {
-        message.read = true;
-      }
+      const message = state.messages.find((m) => m.id === action.payload);
+      if (message) message.read = true;
     },
-
     setActiveChatUser: (state, action) => {
       state.activeChatUser = action.payload;
-    }
+    },
+
+    // ─── FILTERS (Header + MyAnnonce) ───────────────
+    setSearch: (state, action) => {
+      state.filters.search = action.payload;
+    },
+    setCity: (state, action) => {
+      state.filters.city = action.payload;
+    },
+    setMinPrice: (state, action) => {
+      state.filters.minPrice = action.payload;
+    },
+    setMaxPrice: (state, action) => {
+      state.filters.maxPrice = action.payload;
+    },
+
+    // ─── MAP ────────────────────────────────────────
+    setActivePin: (state, action) => {
+      state.activePin = action.payload;
+    },
   },
 });
 
 export const {
+  // Annonces
   addAnnonce,
+  // Users
   addUser,
+  deleteUser,
+  // Auth
   login,
   logout,
+  // Notifications
   addNotification,
   markAsRead,
-  deleteNotification,
   markAllAsRead,
-  sendMessage,          // Exported messenger action
-  markMessageAsRead,    // Exported messenger action
-  setActiveChatUser     // Exported messenger action
+  deleteNotification,
+  // Messenger
+  sendMessage,
+  markMessageAsRead,
+  setActiveChatUser,
+  // Filters
+  setSearch,
+  setCity,
+  setMinPrice,
+  setMaxPrice,
+  // Map
+  setActivePin,
 } = appSlice.actions;
 
 export default appSlice.reducer;

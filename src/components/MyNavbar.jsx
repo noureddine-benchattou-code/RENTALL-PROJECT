@@ -15,7 +15,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import image from "../assets/rentall-removebg-preview.png";
 
-// ─── Animation Variants ───────────────────────────────────────────────────────
+// ─── Animation Variants ─────────────────────────────────────────────
 const dropdownVariants = {
   hidden: { opacity: 0, y: 8, scale: 0.97 },
   visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.18 } },
@@ -28,7 +28,7 @@ const mobileMenuVariants = {
   exit: { opacity: 0, height: 0, transition: { duration: 0.18 } },
 };
 
-// ─── useClickOutside hook ─────────────────────────────────────────────────────
+// ─── useClickOutside hook ─────────────────────────────────────────
 function useClickOutside(ref, handler) {
   useEffect(() => {
     const listener = (e) => {
@@ -44,7 +44,7 @@ function useClickOutside(ref, handler) {
   }, [ref, handler]);
 }
 
-// ─── NavItem Component ────────────────────────────────────────────────────────
+// ─── NavItem Component ─────────────────────────────────────────────
 function NavItem({ item, location }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -63,30 +63,34 @@ function NavItem({ item, location }) {
       {item.subMenu ? (
         <button
           onClick={() => setOpen((p) => !p)}
-          className={`relative flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200
-            ${active ? "text-gray-700" : "text-gray-600 hover:text-blue-500"}`}
+          className={`relative flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+        ${active ? "text-gray-700" : "text-gray-600 hover:text-blue-500"}`}
         >
-          {item.name}
+          <span className="relative inline-block w-full text-center">
+            {item.name}
+            {showUnderline && (
+              <span className="absolute left-1/2 bottom-0 -translate-x-1/2 -mb-1 h-0.5 w-4/5 bg-blue-500 rounded-full transition-all duration-300" />
+            )}
+          </span>
           <ChevronDown
             size={13}
             className={`ml-1 transition-transform duration-300 ${
               open ? "rotate-180" : ""
             } ${active ? "text-gray-700" : "group-hover:text-blue-500"}`}
           />
-          {showUnderline && (
-            <span className="absolute bottom-0 left-1/4 h-0.5 w-1/2 bg-blue-500 rounded-full transition-all duration-300" />
-          )}
         </button>
       ) : (
         <Link
           to={item.path}
-          className={`relative flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200
-            ${active ? "text-gray-700" : "text-gray-600 hover:text-blue-500"}`}
+          className={`relative flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+        ${active ? "text-gray-700" : "text-gray-600 hover:text-blue-500"}`}
         >
-          {item.name}
-          {showUnderline && (
-            <span className="absolute bottom-0 left-1/4 h-0.5 w-1/2 bg-blue-500 rounded-full transition-all duration-300" />
-          )}
+          <span className="relative inline-block w-full text-center">
+            {item.name}
+            {showUnderline && (
+              <span className="absolute left-1/2 bottom-0 -translate-x-1/2 -mb-1 h-0.5 w-4/5 bg-blue-500 rounded-full transition-all duration-300" />
+            )}
+          </span>
         </Link>
       )}
 
@@ -124,7 +128,7 @@ function NavItem({ item, location }) {
   );
 }
 
-// ─── NotifPanel Component ─────────────────────────────────────────────────────
+// ─── NotifPanel Component ─────────────────────────────────────────
 function NotifPanel({ notifications, unread }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -226,7 +230,7 @@ function NotifPanel({ notifications, unread }) {
   );
 }
 
-// ─── UserMenu Component ───────────────────────────────────────────────────────
+// ─── UserMenu Component ─────────────────────────────────────────
 function UserMenu({ user }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -316,10 +320,11 @@ function UserMenu({ user }) {
   );
 }
 
-// ─── Main Navbar ──────────────────────────────────────────────────────────────
+// ─── Main Navbar ──────────────────────────────────────────────────────
 export default function MyNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileDropdowns, setMobileDropdowns] = useState({});
+
   const location = useLocation();
   const navRef = useRef(null);
 
@@ -327,6 +332,21 @@ export default function MyNavbar() {
   const notifications = useSelector((state) => state.app.notifications) || [];
   const user = useSelector((state) => state.app.user) || null;
   const unread = notifications.filter((n) => !n.read).length;
+  const categories = useSelector((state) => state.app.categories) || [];
+
+  const dynamicNavItems = navItems.map((item) => {
+    if (item.name === "Categories") {
+      return {
+        ...item,
+        subMenu: categories.map((cat) => ({
+          name: cat.name,
+          path: `/category/${cat.id}`,
+          icon: cat.icon,
+        })),
+      };
+    }
+    return item;
+  });
 
   useEffect(() => {
     setMenuOpen(false);
@@ -368,7 +388,7 @@ export default function MyNavbar() {
 
         {/* Desktop Links */}
         <div className="hidden lg:flex items-center gap-1">
-          {navItems.map((item) => (
+          {dynamicNavItems.map((item) => (
             <NavItem key={item.name} item={item} location={location} />
           ))}
         </div>
@@ -377,15 +397,19 @@ export default function MyNavbar() {
         <div className="flex items-center gap-1.5 ">
           {/* Chat Icon */}
           <Link to="/chat">
-          
-
-          <div className="hidden lg:block">
-
-            <button className="relative p-2 rounded-xl border border-gray-200 text-blue-600 hover:bg-blue-50 transition">
-              <MessageCircle size={18} />
-            </button>
-          </div>
-   </Link>
+            <div className="hidden lg:block">
+              <button
+                className={`relative p-2 rounded-xl border transition-all duration-200
+        ${
+          location.pathname.startsWith("/chat")
+            ? "bg-blue-50 text-blue-600 border-blue-200"
+            : "border-gray-200 text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+        }`}
+              >
+                <MessageCircle size={18} />
+              </button>
+            </div>
+          </Link>
           {/* Notifications */}
           <div className="hidden lg:block">
             <NotifPanel notifications={notifications} unread={unread} />
@@ -439,45 +463,59 @@ export default function MyNavbar() {
             <div className="bg-white border border-gray-200 rounded-2xl shadow-xl shadow-gray-200/60 overflow-hidden mt-1.5">
               <div className="p-2 flex flex-col gap-1">
                 {/* Chat button */}
-                <button className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-blue-600 bg-blue-50 hover:bg-blue-100">
-                  <MessageCircle size={18} />
-                  <span>Chat</span>
-                </button>
+                <Link to="/chat">
+                  <div className="hidden lg:block">
+                    <button
+                      className={`relative p-2 rounded-xl border transition-all duration-200
+        ${
+          location.pathname.startsWith("/chat")
+            ? "bg-blue-50 text-blue-600 border-blue-200"
+            : "border-gray-200 text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+        }`}
+                    >
+                      <MessageCircle size={18} />
+                    </button>
+                  </div>
+                </Link>
+                {/* Notifications */}
+                <NotifPanel notifications={notifications} unread={unread} />
 
-                {navItems.map((item) => (
-                  <div key={item.name}>
+                {/* User menu */}
+                <UserMenu user={user} />
+
+                {/* Nav items */}
+                {dynamicNavItems.map((item) => (
+                  <div key={item.name} className="flex flex-col gap-0.5">
                     {item.subMenu ? (
                       <>
                         <button
                           onClick={() => toggleMobileDropdown(item.name)}
-                          className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors
-                            ${isActive(item) ? "text-blue-600 bg-blue-50" : "text-gray-700 hover:bg-gray-50"}`}
+                          className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm font-medium w-full
+                            ${isActive(item) ? "bg-blue-50 text-blue-600" : "text-gray-700 hover:bg-gray-50"}`}
                         >
                           {item.name}
                           <ChevronDown
-                            size={14}
-                            className={`transition-transform duration-300 ${mobileDropdowns[item.name] ? "rotate-180" : ""}`}
+                            size={12}
+                            className={`transition-transform duration-300 ${
+                              mobileDropdowns[item.name] ? "rotate-180" : ""
+                            }`}
                           />
                         </button>
-
                         <AnimatePresence>
                           {mobileDropdowns[item.name] && (
                             <motion.div
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: "auto" }}
-                              exit={{ opacity: 0, height: 0 }}
-                              transition={{ duration: 0.2 }}
-                              className="pl-3 overflow-hidden"
+                              variants={mobileMenuVariants}
+                              initial="hidden"
+                              animate="visible"
+                              exit="exit"
+                              className="flex flex-col pl-6 gap-1.5 pb-2"
                             >
                               {item.subMenu.map((sub) => (
                                 <Link
                                   key={sub.name}
                                   to={sub.path}
-                                  onClick={() => setMenuOpen(false)}
-                                  className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-colors
-                                    ${location.pathname === sub.path ? "text-blue-600 bg-blue-50 font-medium" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"}`}
+                                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-50`}
                                 >
-                                  <span>{sub.icon}</span>
                                   {sub.name}
                                 </Link>
                               ))}
@@ -488,9 +526,8 @@ export default function MyNavbar() {
                     ) : (
                       <Link
                         to={item.path}
-                        onClick={() => setMenuOpen(false)}
-                        className={`flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors
-                          ${isActive(item) ? "text-blue-600 bg-blue-50" : "text-gray-700 hover:bg-gray-50"}`}
+                        className={`flex items-center gap-2 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-50
+                          ${isActive(item) ? "bg-blue-50 text-blue-600" : ""}`}
                       >
                         {item.name}
                       </Link>

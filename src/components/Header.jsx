@@ -1,10 +1,11 @@
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { setSearch, setCity } from "../store/appSlice";
 import { Search, MapPin } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link, useNavigate } from "react-router-dom";
 import slide1 from "../assets/selider/selider1.png";
-import { Link } from "react-router-dom";
-// ─── SLIDER DATA ─────────────────────────────────
+
 const slides = [
   { image: slide1, title: "Louer des voitures facilement" },
   { image: slide1, title: "Trouvez votre logement idéal" },
@@ -12,15 +13,16 @@ const slides = [
 ];
 
 export default function Header() {
-  // categories من Redux store
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const categories = useSelector((state) => state.app.categories);
+  const annonces = useSelector((state) => state.app.annonces);
+  const query = useSelector((state) => state.app.filters.search);
+  const city = useSelector((state) => state.app.filters.city);
 
-  // ─── STATE ──────────────────────────────────────
-  const [current, setCurrent] = useState(0); // slider
-  const [query, setQuery] = useState(""); // search input
-  const [city, setCity] = useState(""); // ville select
-  const [filtered, setFiltered] = useState([]); // suggestions autocomplete
-  const [show, setShow] = useState(false); // show suggestions
+  const [current, setCurrent] = useState(0);
+  const [filtered, setFiltered] = useState([]);
+  const [show, setShow] = useState(false);
 
   // ─── SLIDER AUTOPLAY ───────────────────────────
   useEffect(() => {
@@ -30,21 +32,34 @@ export default function Header() {
     return () => clearInterval(interval);
   }, []);
 
-  // ─── FILTER SUGGESTIONS ────────────────────────
+  // ─── SUGGESTIONS — annonces فقط ────────────────
   useEffect(() => {
     if (query.trim() === "") {
       setFiltered([]);
       return;
     }
-    const results = categories.filter((cat) =>
-      cat.name.toLowerCase().includes(query.toLowerCase()),
-    );
-    setFiltered(results);
-  }, [query, categories]);
+
+    const q = query.toLowerCase();
+
+    const annonceResults = annonces
+      .filter(
+        (a) =>
+          a.title?.toLowerCase().includes(q) ||
+          a.Location?.toLowerCase().includes(q),
+      )
+      .slice(0, 5)
+      .map((a) => ({ id: a.id, name: a.title, type: "annonce" }));
+
+    setFiltered(annonceResults);
+  }, [query, annonces]);
+
+  // ─── NAVIGATE TO ANNONCES ──────────────────────
+  const handleSearch = () => {
+    navigate("/annonces");
+  };
 
   return (
     <section className="w-full">
-      {/* ───── SLIDER ───── */}
       <div className="relative h-[320px] overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.img
@@ -58,12 +73,9 @@ export default function Header() {
           />
         </AnimatePresence>
 
-        {/* overlay gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/70" />
 
-        {/* content */}
         <div className="absolute inset-0 flex flex-col justify-center items-center gap-5 px-4 pt-14">
-          {/* slider title */}
           <AnimatePresence mode="wait">
             <motion.h1
               key={current}
@@ -77,14 +89,13 @@ export default function Header() {
             </motion.h1>
           </AnimatePresence>
 
-          {/* ─── SEARCH BAR ─── */}
           <div className="flex w-full max-w-2xl gap-3">
-            {/* ville select */}
+            {/* City Select */}
             <div className="flex items-center bg-white/80 rounded-xl px-3 h-11 shadow-lg w-[150px]">
               <MapPin size={20} className="text-blue-500" />
               <select
                 value={city}
-                onChange={(e) => setCity(e.target.value)}
+                onChange={(e) => dispatch(setCity(e.target.value))}
                 className="ml-2 w-full outline-none text-sm bg-transparent"
               >
                 <option value="">Ville</option>
@@ -97,36 +108,40 @@ export default function Header() {
               </select>
             </div>
 
-            {/* search input with autocomplete */}
+            {/* Search Input */}
             <div className="relative flex-[2]">
               <div className="flex items-center bg-white/80 rounded-xl px-3 h-11 shadow-lg focus-within:ring-2 focus-within:ring-blue-400">
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => {
-                    setQuery(e.target.value);
+                    dispatch(setSearch(e.target.value));
                     setShow(true);
                   }}
                   onBlur={() => setTimeout(() => setShow(false), 150)}
                   onFocus={() => setShow(true)}
+                  onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   placeholder="Rechercher un bien à louer..."
                   className="w-full outline-none text-sm text-gray-700 placeholder-gray-700 bg-transparent"
                 />
               </div>
 
-              {/* suggestions dropdown */}
+              {/* Suggestions */}
               {show && filtered.length > 0 && (
-                <div className="absolute top-14 w-full bg-white rounded-xl shadow-lg z-50">
-                  {filtered.slice(0, 5).map((item) => (
+                <div className="absolute top-14 w-full bg-white rounded-xl shadow-lg z-50 overflow-hidden">
+                  {filtered.map((item) => (
                     <div
-                      key={item.id}
+                      key={`annonce-${item.id}`}
                       onMouseDown={() => {
-                        // onMouseDown prevents blur issue
-                        setQuery(item.name);
+                        dispatch(setSearch(item.name));
                         setShow(false);
+                        navigate("/annonces");
                       }}
-                      className="px-4 py-2 text-sm cursor-pointer hover:bg-blue-50"
+                      className="px-4 py-2 text-sm cursor-pointer hover:bg-blue-50 flex items-center gap-2"
                     >
+                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-orange-100 text-orange-600">
+                        Annonce
+                      </span>
                       {item.name}
                     </div>
                   ))}
@@ -134,14 +149,17 @@ export default function Header() {
               )}
             </div>
 
-            {/* search button */}
-            <button className="h-11 px-6 bg-blue-700/80 text-white rounded-xl font-semibold hover:bg-blue-700 active:scale-95 transition shadow-lg flex items-center gap-2">
+            {/* Search Button */}
+            <button
+              onClick={handleSearch}
+              className="h-11 px-6 bg-blue-700/80 text-white rounded-xl font-semibold hover:bg-blue-700 active:scale-95 transition shadow-lg flex items-center gap-2"
+            >
               <Search size={18} />
               Search
             </button>
           </div>
 
-          {/* slider dots */}
+          {/* Slider Dots */}
           <div className="flex gap-2">
             {slides.map((_, i) => (
               <span
@@ -157,54 +175,39 @@ export default function Header() {
           </div>
         </div>
       </div>
-      {/* Categories*/}
-      <div className="relative w-full flex justify-center -mt-16">
-        {/* Background */}
-        <div
-          className="absolute bottom-4 h-16 
-       w-[580px] 
-       bg-gray-400/60 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.20)]
-       z-0"
-        />
 
-        {/* Cards container */}
-        <div
-          className="relative flex gap-5 px-4 py-3
-       overflow-x-auto overflow-y-hidden  /* يمنع vertical scroll */
-       scroll-smooth snap-x snap-mandatory scroll-thin
-       w-[580px] z-10" /* فوق الخلفية */
-        >
+      {/* Categories */}
+      <div className="relative w-full flex justify-center -mt-16">
+        <div className="absolute bottom-4 h-16 w-[580px] bg-gray-400/60 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.20)] z-0" />
+        <div className="relative flex gap-5 px-4 py-3 overflow-x-auto overflow-y-hidden scroll-smooth snap-x snap-mandatory scroll-thin w-[580px] z-10">
           {categories.map((cat) => (
             <Link
               key={cat.id}
-              to={`/annonce/${cat.id}`} // هنا نربط كل category مع صفحة annonce ديالو
+              to={`/category/${cat.id}`}
               className="flex flex-col items-center w-20 flex-shrink-0 cursor-pointer group snap-start"
             >
-              {/* Card */}
-              <div
-                className="w-20 h-16 bg-white rounded-xl shadow-md border
-           flex items-center justify-center
-           transition-all duration-300
-           group-hover:-translate-y-1
-           group-hover:shadow-lg"
-              >
+              <div className="w-20 h-16 bg-white rounded-xl shadow-md border flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
                 <img
                   src={cat.image}
                   alt={cat.name}
                   className="w-9 h-9 object-contain"
                 />
               </div>
-
-              {/* Label */}
-              <span
-                className="text-xs text-gray-700 text-center mt-1 
-           group-hover:text-blue-600 transition-colors"
-              >
+              <span className="text-xs text-gray-700 text-center mt-1 group-hover:text-blue-600 transition-colors">
                 {cat.name}
               </span>
             </Link>
           ))}
         </div>
+      </div>
+
+      {/* Title */}
+      <div className="mt-12 mb-8 flex items-center justify-center gap-4 px-4">
+        <div className="flex-1 h-px bg-gray-200" />
+        <h1 className="text-xl font-bold text-gray-800 whitespace-nowrap tracking-tight">
+          Nos Recommandations
+        </h1>
+        <div className="flex-1 h-px bg-gray-200" />
       </div>
     </section>
   );

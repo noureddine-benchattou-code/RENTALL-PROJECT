@@ -6,15 +6,17 @@ import Footer from "../components/Footer";
 import { Routes, Route } from "react-router-dom";
 import Testimonials from "../components/Testimonials";
 import CTABanner from "../components/CTABanner";
-function Accuiel() {
+import { useSelector } from "react-redux";
+function Accueil() {
+  const annonces = useSelector((state) => state.app.annonces);
   return (
     <>
       <MyNavbar />
       <Header />
-
+      {/* Routes */}
       <Routes>
-        <Route path="/" element={<CartAnnonce />} />
-        <Route path="/annonce/:id" element={<DetailsAnnonce />} />
+        <Route path="/" element={<CartAnnonce annonces={annonces} />} />
+        <Route path="/details/:id" element={<DetailsAnnonce />} />
       </Routes>
       <CTABanner />
       <Testimonials />
@@ -23,4 +25,4 @@ function Accuiel() {
   );
 }
 
-export default Accuiel;
+export default Accueil;

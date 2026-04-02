@@ -6,91 +6,282 @@
       "email": "admin@example.com",
       "phone": "84357345873",
       "password": "123456",
-      "avatar": "/public/avatars/avatar1.jpg"
+      "avatar": "/public/avatars/avatar1.jpg",
+      "status": "Actif",
+      "createdAt": "2026-03-12"
     },
     {
       "id": 2,
       "name": "User1",
       "email": "user1@example.com",
       "password": "123456",
-      "avatar": "/public/avatars/avatar2.jpg"
+      "avatar": "/public/avatars/avatar2.jpg",
+      "status": "En attente",
+      "createdAt": "2026-03-20"
     },
     {
       "id": 3,
       "name": "User2",
       "email": "user2@example.com",
       "password": "123456",
-      "avatar": "/public/avatars/avatar3.jpg"
+      "avatar": "/public/avatars/avatar3.jpg",
+      "status": "Bloqué",
+      "createdAt": "2026-03-25"
     }
   ],
   "categories": [
     {
       "id": 1,
       "name": "Immobilier",
-      "image": "/public/cat/WhatsApp Image 2026-03-06 at 12.57.01.jpeg"
-    },
-    { "id": 2, "name": "Voitures", "image": "/public/cat/voiture.png" },
-    { "id": 3, "name": "Motos & vélos", "image": "/public/cat/image3.png" },
-    { "id": 4, "name": "Terrains de sport", "image": "/public/cat/image4.png" },
-    { "id": 5, "name": "Vétements", "image": "🛋️" },
-    { "id": 6, "name": "Équipement", "image": "/public/cat/image6.png" }
-  ],
-
-  "entreprises": [
-    { "id": 1, "name": "Location Services", "type": "Location", "icon": "📦" },
-    { "id": 2, "name": "Vente Immobilier", "type": "Vente", "icon": "💰" },
-    { "id": 3, "name": "Maintenance", "type": "Services", "icon": "🛠️" }
-  ],
-  "annonces": [
-    {
-      "id": 1,
-      "title": "Appartement Moderne à Rabat",
-      "categoryId": 1,
-      "price": "5000 DH/jour",
-      "image": "images/image1.jpg",
-      "entrepriseId": 1,
-      "userId": 2,
-      "Location": "Rabat",
-      "type": "propose",
-      "createdAt": "2026-03-21T08:30:00Z"
+      "image": "/public/cat/WhatsApp Image 2026-03-06 at 12.57.01.jpeg",
+      "icon": "🏠"
     },
     {
       "id": 2,
-      "title": "Maison Spacieuse Casablanca",
-      "categoryId": 2,
-      "price": "12000 DH",
-      "image": "images/image2.jpg",
-      "entrepriseId": 2,
-      "userId": 1,
-      "Location": "Casablanca",
-      "type": "propose",
-      "createdAt": "2026-03-20T14:00:00Z"
+      "name": "Voitures",
+      "image": "/public/cat/voiture.png",
+      "icon": "🚗"
     },
     {
       "id": 3,
-      "title": "Villa Luxe Marrakech",
-      "categoryId": 3,
-      "price": "25000 DH",
-      "image": "images/image3.jpg",
-      "entrepriseId": 2,
-      "userId": 3,
-      "Location": "Marrakech",
-      "type": "recherche",
-      "createdAt": "2026-03-19T10:15:00Z"
+      "name": "Motos & vélos",
+      "image": "/public/cat/image3.png",
+      "icon": "🏍️"
     },
     {
       "id": 4,
-      "title": "Studio Cosy Agadir",
-      "categoryId": 4,
-      "price": "3500 DH",
-      "image": "images/image4.jpg",
-      "entrepriseId": 3,
-      "userId": 2,
-      "Location": "Agadir",
-      "type": "propose",
-      "createdAt": "2026-03-21T07:45:00Z"
+      "name": "Terrains de sport",
+      "image": "/public/cat/image4.png",
+      "icon": "⚽"
+    },
+    { "id": 5, "name": "Vétements", "image": "🛋️", "icon": "👕" },
+    {
+      "id": 6,
+      "name": "Équipement",
+      "image": "/public/cat/image6.png",
+      "icon": "🔧"
     }
   ],
+
+  "entreprises": [
+    {
+      "id": 1,
+      "name": "Location Services",
+      "type": "Location",
+      "icon": "📦",
+      "description": "Spécialiste en location de biens et services",
+      "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400",
+      "Location": "Casablanca"
+    },
+    {
+      "id": 2,
+      "name": "Vente Immobilier",
+      "type": "Vente",
+      "icon": "💰",
+      "description": "Agence immobilière premium au Maroc",
+      "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400",
+      "Location": "Rabat"
+    },
+    {
+      "id": 3,
+      "name": "Maintenance",
+      "type": "Services",
+      "icon": "🛠️",
+      "description": "Services de maintenance et réparation",
+      "image": "https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=400",
+      "Location": "Marrakech"
+    }
+  ],
+
+  "annonces": [
+    {
+      "id": 1,
+      "title": "Appartement Moderne à Maarif",
+      "categoryId": 1,
+      "price": 5000,
+      "images": [
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400"
+      ],
+      "userId": 2,
+      "Location": "Casablanca",
+      "position": [33.589, -7.603],
+      "type": "offer"
+    },
+    {
+      "id": 2,
+      "title": "Studio cosy à Gauthier",
+      "categoryId": 1,
+      "price": 3500,
+      "images": [
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=400",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400"
+      ],
+      "userId": 1,
+      "Location": "Casablanca",
+      "position": [33.595, -7.618]
+    },
+    {
+      "id": 3,
+      "title": "Villa luxe à Ain Diab",
+      "categoryId": 1,
+      "price": 15000,
+      "image": "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400"
+      ],
+      "userId": 3,
+      "Location": "Casablanca",
+      "position": [33.58, -7.7]
+    },
+    {
+      "id": 4,
+      "title": "Appartement familial Bourgogne",
+      "categoryId": 1,
+      "price": 6000,
+      "image": "https://images.unsplash.com/photo-1494526585095-c41746248156?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=400",
+        "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=400"
+      ],
+      "userId": 2,
+      "Location": "Casablanca",
+      "position": [33.6, -7.65]
+    },
+    {
+      "id": 5,
+      "title": "Penthouse vue mer",
+      "categoryId": 1,
+      "price": 12000,
+      "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=400",
+        "https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=400"
+      ],
+      "userId": 1,
+      "Location": "Casablanca",
+      "position": [33.59, -7.68]
+    },
+    {
+      "id": 6,
+      "title": "Studio économique",
+      "categoryId": 1,
+      "price": 2500,
+      "image": "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1481277542470-605612bd2d61?w=400",
+        "https://images.unsplash.com/photo-1502672023488-70e25813eb80?w=400"
+      ],
+      "userId": 3,
+      "Location": "Casablanca",
+      "position": [33.57, -7.62]
+    },
+    {
+      "id": 7,
+      "title": "Appartement neuf centre ville",
+      "categoryId": 1,
+      "price": 7000,
+      "image": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=400",
+        "https://images.unsplash.com/photo-1560448204-61dc36dc98c8?w=400"
+      ],
+      "userId": 2,
+      "Location": "Casablanca",
+      "position": [33.5731, -7.5898]
+    },
+    {
+      "id": 8,
+      "title": "Duplex moderne",
+      "categoryId": 1,
+      "price": 9000,
+      "image": "https://images.unsplash.com/photo-1600585152915-d208bec867a1?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1600607687644-aac4c3eac7f4?w=400",
+        "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=400"
+      ],
+      "userId": 1,
+      "Location": "Casablanca",
+      "position": [33.5805, -7.63]
+    },
+    {
+      "id": 9,
+      "title": "Appartement pas cher",
+      "categoryId": 1,
+      "price": 2000,
+      "image": "https://images.unsplash.com/photo-1493666438817-866a91353ca9?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=400",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400"
+      ],
+      "userId": 2,
+      "Location": "Casablanca",
+      "position": [33.56, -7.6]
+    },
+
+    {
+      "id": 10,
+      "title": "Bureau moderne à Maarif",
+      "categoryId": 2,
+      "entrepriseId": 1,
+      "price": 4000,
+      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400",
+        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400"
+      ],
+      "userId": 1,
+      "Location": "Casablanca",
+      "position": [33.588, -7.65]
+    },
+    {
+      "id": 11,
+      "title": "Voiture BMW à louer",
+      "categoryId": 2,
+      "entrepriseId": 2,
+      "price": 800,
+      "image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400",
+        "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=400"
+      ],
+      "userId": 3,
+      "Location": "Rabat",
+      "position": [34.0209, -6.8416]
+    },
+    {
+      "id": 12,
+      "title": "Terrain de foot à Hay Hassani",
+      "categoryId": 4,
+      "entrepriseId": 3,
+      "price": 600,
+      "image": "https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=400",
+      "images": [
+        "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400",
+        "https://images.unsplash.com/photo-1459865264687-595d652de67e?w=400"
+      ],
+      "userId": 2,
+      "Location": "Casablanca",
+      "position": [33.565, -7.67]
+    }
+  ],
+
+  "navItems": [
+    { "name": "Accueil", "path": "/" },
+    { "name": "Annonces", "path": "/annonces" },
+    { "name": "Categories", "path": "/categories" },
+    {
+      "name": "Entreprises",
+      "subMenu": [
+        { "name": "Location Services", "path": "/entreprise/1", "icon": "📦" },
+        { "name": "Vente Immobilier", "path": "/entreprise/2", "icon": "💰" },
+        { "name": "Maintenance", "path": "/entreprise/3", "icon": "🛠️" }
+      ]
+    },
+    { "name": "Contact", "path": "/contact" }
+  ],
+
   "notifications": [
     {
       "id": 1,
@@ -174,32 +365,31 @@
       "avatar": "https://randomuser.me/api/portraits/men/32.jpg",
       "rating": 5
     }
-    
   ],
   "messages": [
-  {
-    "id": 1,
-    "senderId": 2,
-    "receiverId": 1,
-    "text": "Bonjour, l'appartement moderne à Rabat est-il toujours disponible ?",
-    "timestamp": "2026-03-24T10:00:00Z",
-    "read": false
-  },
-  {
-    "id": 2,
-    "senderId": 3,
-    "receiverId": 1,
-    "text": "Je suis intéressé par la location de la villa à Marrakech.",
-    "timestamp": "2026-03-25T14:30:00Z",
-    "read": true
-  },
-  {
-    "id": 3,
-    "senderId": 1,
-    "receiverId": 2,
-    "text": "Oui, il est disponible ! Souhaitez-vous le visiter ?",
-    "timestamp": "2026-03-25T15:00:00Z",
-    "read": false
-  }
-]
+    {
+      "id": 1,
+      "senderId": 2,
+      "receiverId": 1,
+      "text": "Bonjour, l'appartement moderne à Rabat est-il toujours disponible ?",
+      "timestamp": "2026-03-24T10:00:00Z",
+      "read": false
+    },
+    {
+      "id": 2,
+      "senderId": 3,
+      "receiverId": 1,
+      "text": "Je suis intéressé par la location de la villa à Marrakech.",
+      "timestamp": "2026-03-25T14:30:00Z",
+      "read": true
+    },
+    {
+      "id": 3,
+      "senderId": 1,
+      "receiverId": 2,
+      "text": "Oui, il est disponible ! Souhaitez-vous le visiter ?",
+      "timestamp": "2026-03-25T15:00:00Z",
+      "read": false
+    }
+  ]
 }
